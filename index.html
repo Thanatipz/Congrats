@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0; background: #f0f2f5; font-family: 'Kanit', sans-serif;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        .card {
+            background: white; padding: 50px; border-radius: 30px; text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); max-width: 450px; width: 90%;
+            border: 5px solid #fff; outline: 2px solid #eee;
+        }
+        .icon { font-size: 70px; margin-bottom: 10px; animation: bounce 2s infinite; }
+        h1 { color: #1a1a1a; font-size: 32px; margin-bottom: 5px; }
+        p { color: #555; font-size: 18px; line-height: 1.6; }
+        .highlight { color: #ff4757; font-weight: 600; font-size: 22px; margin: 20px 0; }
+        .btn {
+            background: #2ed573; color: white; border: none; padding: 15px 40px;
+            border-radius: 50px; font-size: 18px; font-weight: 600; cursor: pointer;
+            transition: 0.3s; box-shadow: 0 5px 15px rgba(46, 213, 115, 0.3);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(46, 213, 115, 0.5); }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon">🎓</div>
+        <h1>Congratulations!</h1>
+        <p>ยินดีด้วยเว้ยจาตูพอนนน</p>
+        <div class="highlight">"เก่งมากเลยนะ!"</div>
+        <p>พักผ่อนเยอะ ๆ ด้วยนาจา <br> กินขนมอร่อยเทคแคร์ อิอิ </p>
+        <button class="btn" onclick="firework()">ฉลองกันเลย! 🥂</button>
+    </div>
+
+    <script>
+        function firework() {
+            // สั่งให้พลุแตกกระจาย
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+        // ยิงพลุอัตโนมัติเมื่อเปิดหน้าเว็บ
+        window.onload = firework;
+    </script>
+</body>
+</html>
