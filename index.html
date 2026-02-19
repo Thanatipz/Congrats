@@ -3,54 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Congratulations!</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&display=swap" rel="stylesheet">
+    <title>Congrats to My Genius Bestie!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600;800&family=Mali:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body {
-            margin: 0; background: #f0f2f5; font-family: 'Kanit', sans-serif;
-            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-        .card {
-            background: white; padding: 50px; border-radius: 30px; text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1); max-width: 450px; width: 90%;
-            border: 5px solid #fff; outline: 2px solid #eee;
+        .handwriting {
+            font-family: 'Mali', cursive;
         }
-        .icon { font-size: 70px; margin-bottom: 10px; animation: bounce 2s infinite; }
-        h1 { color: #1a1a1a; font-size: 32px; margin-bottom: 5px; }
-        p { color: #555; font-size: 18px; line-height: 1.6; }
-        .highlight { color: #ff4757; font-weight: 600; font-size: 22px; margin: 20px 0; }
-        .btn {
-            background: #2ed573; color: white; border: none; padding: 15px 40px;
-            border-radius: 50px; font-size: 18px; font-weight: 600; cursor: pointer;
-            transition: 0.3s; box-shadow: 0 5px 15px rgba(46, 213, 115, 0.3);
+        .polaroid-frame {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
         }
-        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(46, 213, 115, 0.5); }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        .card-gradient {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ec4899;
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        #file-input {
+            display: none;
+        }
     </style>
 </head>
-<body>
+<body class="flex flex-col items-center justify-center p-4">
 
-    <div class="card">
-        <div class="icon">🎓</div>
-        <h1>Congratulations!</h1>
-        <p>ยินดีด้วยเว้ยจาตูพอนนน</p>
-        <div class="highlight">"เก่งมากเลยนะ!"</div>
-        <p>พักผ่อนเยอะ ๆ ด้วยนาจา <br> กินขนมอร่อยเทคแคร์ อิอิ </p>
-        <button class="btn" onclick="firework()">ฉลองกันเลย! 🥂</button>
+    <!-- Header Section -->
+    <div class="text-center mb-6 pt-6">
+        <div class="inline-block bg-pink-500 text-white px-6 py-2 rounded-full font-bold text-lg mb-4 shadow-lg animate-bounce">
+            🎓 เกียรตินิยมอันดับ 1 นะจ๊ะ!
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-pink-600 drop-shadow-md">
+            ดีใจด้วยนะ "มิสจาตูพอนน"
+        </h1>
+    </div>
+
+    <!-- Main Content Card -->
+    <div class="max-w-md w-full card-gradient rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 text-center">
+            
+            <!-- Polaroid Image Area -->
+            <div class="flex justify-center mb-6">
+                <input type="file" id="file-input" accept="image/*" onchange="handleImageUpload(event)">
+                <div class="polaroid-frame border border-gray-100" onclick="document.getElementById('file-input').click()">
+                    <img id="profile-img" 
+                         src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=400" 
+                         alt="Bestie" 
+                         class="w-48 h-48 object-cover rounded-sm mb-2"
+                         onerror="handleImageError()">
+                    <p class="handwriting text-gray-500 text-sm italic">ไอ่เหมียวว! 🎓</p>
+                </div>
+            </div>
+            
+            <p class="text-lg text-gray-700 leading-relaxed handwriting mb-6">
+                "สาวศิลปากรจบแล้ววุ้ย...<br>
+                <span class="font-bold text-pink-500 text-xl">เริ่ดเกินคุนพรี่!</span>"
+            </p>
+
+            <div id="quote-box" class="bg-white p-4 rounded-xl border-l-4 border-pink-500 mb-6 italic text-gray-600 min-h-[80px] flex items-center justify-center text-sm md:text-base px-2">
+                แตะปุ่มข้างล่างเพื่ออ่าน อิอิ
+            </div>
+
+            <button onclick="nextQuote()" class="btn-bounce w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 rounded-2xl shadow-lg transition-all transform hover:-translate-y-1">
+                โอมเพี้ยงงงง ✨
+            </button>
+            <p class="text-[10px] text-gray-400 mt-2" id="quote-counter">คำที่ 0 / 5</p>
+        </div>
     </div>
 
     <script>
-        function firework() {
-            // สั่งให้พลุแตกกระจาย
+        const driveFileId = "1L4zRKhPACjKHmoH7MwwaS2ZOl-eKho0f"; 
+
+        const quotes = [
+            "ยินดีด้วยนะ สาวศิลปากร!",
+            "เกียรตินิยมอันดับ 1 ก็แค่กระดาษใบเดียว... แต่เป็นใบที่เริ่ดที่สุดในรุ่นจ้า!",
+            "เก่งมากกก ต่อไปก็ไปใช้กรรมใน ป โท ต่อเนอะ สู้ๆ!",
+            "จบแล้วก็อย่าลืมกินของอร่อยเยอะๆ นอนเยอะๆ ชดเชยที่อดตาหลับขับตานอน!",
+            "ขอให้ว่างไปดูคอนตลอดไปปปป"
+        ]; 
+
+        let currentIndex = 0;
+
+        function nextQuote() {
+            const box = document.getElementById('quote-box');
+            const counter = document.getElementById('quote-counter');
+            box.style.opacity = 0;
+            setTimeout(() => {
+                box.innerText = quotes[currentIndex];
+                currentIndex = (currentIndex + 1) % quotes.length;
+                counter.innerText = `คำที่ ${currentIndex === 0 ? quotes.length : currentIndex} / ${quotes.length}`;
+                box.style.opacity = 1;
+                
+                // ยิงพลุแบบจัดเต็ม
+                fireworks();
+            }, 200);
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-img').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleImageError() {
+            console.log("Image load failed. Using placeholder.");
+            document.getElementById('profile-img').src = "https://via.placeholder.com/400x400?text=Check+Drive+Sharing+Settings";
+        }
+
+        function fireworks() {
+            // สร้าง instance ของ confetti เพื่อหลีกเลี่ยงปัญหา getBoundingClientRect
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // ใช้การเรียกฟังก์ชัน confetti โดยตรงแบบกำหนด origin ให้ชัดเจน
+                confetti({
+                    ...defaults,
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } 
+                });
+                confetti({
+                    ...defaults,
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } 
+                });
+            }, 250);
+
             confetti({
                 particleCount: 150,
                 spread: 70,
-                origin: { y: 0.6 }
+                origin: { y: 0.6 },
+                colors: ['#ec4899', '#f43f5e', '#fbbf24', '#ffffff', '#a855f7'],
+                zIndex: 9999
             });
         }
-        // ยิงพลุอัตโนมัติเมื่อเปิดหน้าเว็บ
-        window.onload = firework;
+
+        window.onload = () => {
+            if(driveFileId !== "") {
+                const directUrl = `https://drive.google.com/thumbnail?id=${driveFileId}&sz=w1000`;
+                document.getElementById('profile-img').src = directUrl;
+            }
+            // ยิงพลุตอนเริ่มเข้าหน้าเว็บ
+            setTimeout(fireworks, 1000);
+        };
     </script>
 </body>
 </html>
